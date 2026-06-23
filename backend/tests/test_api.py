@@ -1,0 +1,68 @@
+import os
+
+os.environ["DATABASE_URL"] = "sqlite:///./test.db"
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+
+@pytest.fixture
+def client():
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+def payload() -> dict[str, object]:
+    return {
+        "businessName": "Northstar Studio",
+        "initialCapital": 100000,
+        "monthlyRevenue": 50000,
+        "monthlyFixedExpenses": 20000,
+        "monthlyVariableExpenses": 10000,
+        "monthlyGrowthRate": 5,
+    }
+
+
+def test_creates_and_returns_a_persisted_simulation(client: TestClient) -> None:
+    response = client.post("/api/v1/simulations", json=payload())
+
+    assert response.status_code == 201
+    body = response.json()
+    assert body["id"] > 0
+    assert body["inputs"]["businessName"] == "Northstar Studio"
+    assert len(body["months"]) == 12
+    assert len(body["scenarios"]) == 4
+
+    fetched = client.get(f"/api/v1/simulations/{body['id']}")
+    assert fetched.status_code == 200
+    assert fetched.json()["id"] == body["id"]
+
+
+def test_rejects_negative_financial_inputs(client: TestClient) -> None:
+    invalid = payload() | {"initialCapital": -1}
+
+    response = client.post("/api/v1/simulations", json=invalid)
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_lists_recent_simulations(client: TestClient) -> None:
+    client.post("/api/v1/simulations", json=payload())
+
+    response = client.get("/api/v1/simulations")
+
+    assert response.status_code == 200
+    assert response.json()["pagination"]["totalItems"] >= 1
+    assert response.json()["data"][0]["inputs"]["businessName"] == "Northstar Studio"
+
+
+def test_missing_simulation_uses_the_standard_error_shape(client: TestClient) -> None:
+    response = client.get("/api/v1/simulations/999999")
+
+    assert response.status_code == 404
+    assert response.json() == {
+        "error": {"code": "NOT_FOUND", "message": "Simulation not found"}
+    }

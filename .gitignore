@@ -1,0 +1,15 @@
+node_modules/
+.npm-cache/
+.next/
+out/
+.env
+.env.local
+*.pem
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+*-server*.log
+*-runtime*.log
+backend/bizsim.db
+backend/test.db
