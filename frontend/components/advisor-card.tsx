@@ -45,7 +45,7 @@ export function AdvisorCard({ advisor, loading }: { advisor: AdvisorResponse | n
   if (!advisor) return null;
 
   return (
-    <section className="panel overflow-hidden">
+    <section id="advisor" className="panel scroll-mt-24 overflow-hidden">
       <div className="flex items-start gap-3 border-b p-5">
         <span className="grid size-10 place-items-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
           <BrainCircuit size={20} />

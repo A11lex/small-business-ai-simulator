@@ -12,7 +12,7 @@ export function ScenarioPanel({ scenarios }: { scenarios: ScenarioComparison[] }
     HIRE_EMPLOYEE: messages.scenarios.hireEmployee,
   };
   return (
-    <section className="panel overflow-hidden">
+    <section id="scenarios" className="panel scroll-mt-24 overflow-hidden">
       <div className="flex items-start gap-3 border-b p-5"><span className="grid size-9 place-items-center rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300"><FlaskConical size={18}/></span><div><h2 className="font-semibold">{messages.scenarios.title}</h2><p className="mt-0.5 text-sm text-muted">{messages.scenarios.subtitle}</p></div></div>
       <div className="divide-y">
         {scenarios.map((item) => {

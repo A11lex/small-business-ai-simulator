@@ -6,10 +6,10 @@ import { ThemeToggle } from "./theme-toggle";
 export function AppShell({ children }: { children: ReactNode }) {
   const { messages } = useLanguage();
   const navigation = [
-    { label: messages.nav.overview, icon: CircleGauge, active: true },
-    { label: messages.nav.forecast, icon: BarChart3 },
-    { label: messages.nav.scenarios, icon: FlaskConical },
-    { label: messages.nav.settings, icon: Settings2 },
+    { label: messages.nav.overview, icon: CircleGauge, href: "#overview", active: true },
+    { label: messages.nav.forecast, icon: BarChart3, href: "#forecast" },
+    { label: messages.nav.scenarios, icon: FlaskConical, href: "#scenarios" },
+    { label: messages.advisor.title, icon: Settings2, href: "#advisor" },
   ];
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[224px_1fr]">
@@ -19,10 +19,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span className="font-semibold tracking-tight">BizSim AI</span>
         </div>
         <nav className="space-y-1 p-3" aria-label={messages.nav.label}>
-          {navigation.map(({ label, icon: Icon, active }) => (
-            <div key={label} aria-current={active ? "page" : undefined} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${active ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300" : "text-muted"}`}>
+          {navigation.map(({ label, icon: Icon, href, active }) => (
+            <a key={label} href={href} aria-current={active ? "page" : undefined} className={`focus-ring flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition hover:bg-emerald-50 hover:text-emerald-800 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300 ${active ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300" : "text-muted"}`}>
               <Icon size={17} />{label}
-            </div>
+            </a>
           ))}
         </nav>
         <div className="mt-auto border-t p-4 text-xs leading-5 text-muted">{messages.nav.disclaimer}</div>

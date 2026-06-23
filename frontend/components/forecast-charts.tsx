@@ -9,7 +9,7 @@ const axis = { fontSize: 11, fill: "#94a3b8" };
 const chartMargin = { top: 8, right: 8, bottom: 0, left: -14 };
 
 function ChartFrame({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
-  return <section className="panel min-w-0 p-5"><div className="mb-5"><h3 className="text-sm font-semibold">{title}</h3><p className="mt-1 text-xs text-muted">{note}</p></div><div className="h-60">{children}</div></section>;
+  return <section className="panel min-w-0 p-5"><div className="mb-5 flex items-start justify-between gap-3"><div><h3 className="text-sm font-semibold">{title}</h3><p className="mt-1 text-xs text-muted">{note}</p></div><span className="rounded-full bg-canvas px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted">12M</span></div><div className="h-64">{children}</div></section>;
 }
 
 const tooltipStyle = { borderRadius: 8, border: "1px solid #cbd5e1", fontSize: 12 };
