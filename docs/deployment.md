@@ -29,7 +29,7 @@ Output: .next
 5. Add the production API URL environment variable:
 
 ```env
-NEXT_PUBLIC_API_URL=https://your-backend-service.onrender.com
+NEXT_PUBLIC_API_URL=https://small-business-ai-simulator.onrender.com
 ```
 
 6. Deploy the project.
@@ -37,33 +37,46 @@ NEXT_PUBLIC_API_URL=https://your-backend-service.onrender.com
 After deployment, verify that the frontend can call:
 
 ```text
-https://your-backend-service.onrender.com/health
+https://small-business-ai-simulator.onrender.com/health
 ```
 
 ## Backend Deployment to Render
 
 1. Create a new Render Web Service.
 2. Connect the GitHub repository.
-3. Set the service root directory to:
+3. Set the root directory to:
 
 ```text
-backend
+Root Directory: backend
 ```
 
 4. Set the runtime to Python.
-5. Use:
+5. Set the Python version. The backend includes `backend/runtime.txt` with:
+
+```text
+python-3.11.11
+```
+
+Also add this Render environment variable for clarity:
+
+```env
+PYTHON_VERSION=3.11.11
+```
+
+6. Use these commands:
 
 ```text
 Build Command: pip install -r requirements.txt
 Start Command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
-6. Add environment variables as needed.
 7. Deploy and test:
 
 ```text
 https://your-backend-service.onrender.com/health
 ```
+
+If Render uses a newer default Python version, such as Python 3.14, packages with native wheels such as `pydantic-core`, `numpy`, or `pandas` may fail during build. Pinning Python 3.11.11 keeps the deployment on a stable runtime supported by the backend dependencies.
 
 ## Backend Deployment to Railway
 
@@ -90,21 +103,22 @@ uvicorn app.main:app --host 0.0.0.0 --port $PORT
 Frontend:
 
 ```env
-NEXT_PUBLIC_API_URL=https://your-backend-service.example.com
+NEXT_PUBLIC_API_URL=https://small-business-ai-simulator.onrender.com
 ```
 
 Backend:
 
 ```env
-FRONTEND_ORIGIN=https://your-vercel-project.vercel.app
+PYTHON_VERSION=3.11.11
+FRONTEND_ORIGIN=https://YOUR_VERCEL_URL
 DATABASE_URL=sqlite:///./bizsim.db
 ```
 
 Current MVP notes:
 
 - The frontend already reads `NEXT_PUBLIC_API_URL`.
-- The backend currently uses a local SQLite database and static local CORS origins.
-- Before production release, update the backend CORS configuration to read allowed origins from environment variables.
+- The backend reads `FRONTEND_ORIGIN` for production CORS while keeping localhost defaults for local development.
+- SQLite is acceptable for a portfolio demo, but PostgreSQL is recommended for multi-user production.
 
 ## CORS Settings
 
@@ -115,22 +129,12 @@ http://localhost:3000
 http://127.0.0.1:3000
 ```
 
-For production, add the deployed Vercel URL to FastAPI CORS settings.
+For production, set the deployed Vercel URL in the backend `FRONTEND_ORIGIN` environment variable. Multiple origins can be comma-separated for preview deployments.
 
-Recommended future backend pattern:
+Render backend environment variable:
 
-```python
-import os
-
-frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:3000")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[frontend_origin],
-    allow_credentials=False,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
-)
+```env
+FRONTEND_ORIGIN=https://YOUR_VERCEL_URL
 ```
 
 ## Production API URL Configuration
@@ -152,7 +156,7 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 Production:
 
 ```env
-NEXT_PUBLIC_API_URL=https://bizsim-ai-api.onrender.com
+NEXT_PUBLIC_API_URL=https://small-business-ai-simulator.onrender.com
 ```
 
 After changing this value in Vercel, redeploy the frontend so the public environment variable is baked into the production build.

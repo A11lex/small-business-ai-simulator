@@ -30,3 +30,8 @@ test("keeps the English and Thai dictionaries structurally identical", () => {
 
   assert.deepEqual(keys(getMessages("th")).sort(), keys(getMessages("en")).sort());
 });
+
+test("does not show localhost-specific API recovery guidance in production-facing errors", () => {
+  assert.equal(getMessages("en").dashboard.serverHelp.includes("8000"), false);
+  assert.equal(getMessages("th").dashboard.serverHelp.includes("8000"), false);
+});

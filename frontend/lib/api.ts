@@ -1,9 +1,9 @@
 import type { SimulationInput, SimulationResponse } from "./types";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
 
 export async function createSimulation(input: SimulationInput): Promise<SimulationResponse> {
-  const response = await fetch(`${API_URL}/api/v1/simulations`, {
+  const response = await fetch(`${API_BASE_URL}/api/v1/simulations`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
@@ -15,4 +15,3 @@ export async function createSimulation(input: SimulationInput): Promise<Simulati
   }
   return response.json() as Promise<SimulationResponse>;
 }
-

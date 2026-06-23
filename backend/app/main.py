@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
 from math import ceil
 
@@ -15,6 +16,17 @@ from .models import SimulationRecord
 from .schemas import Pagination, SimulationInput, SimulationListResponse, SimulationResponse
 from .simulation import calculate_simulation, compare_all_scenarios
 
+DEFAULT_CORS_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
+
+
+def get_cors_origins() -> list[str]:
+    configured = [
+        origin.strip().rstrip("/")
+        for origin in os.getenv("FRONTEND_ORIGIN", "").split(",")
+        if origin.strip()
+    ]
+    return list(dict.fromkeys([*DEFAULT_CORS_ORIGINS, *configured]))
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -25,7 +37,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="BizSim AI API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=get_cors_origins(),
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],

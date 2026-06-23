@@ -5,7 +5,7 @@ os.environ["DATABASE_URL"] = "sqlite:///./test.db"
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
+from app.main import app, get_cors_origins
 
 
 @pytest.fixture
@@ -66,3 +66,17 @@ def test_missing_simulation_uses_the_standard_error_shape(client: TestClient) ->
     assert response.json() == {
         "error": {"code": "NOT_FOUND", "message": "Simulation not found"}
     }
+
+
+def test_cors_origins_include_configured_frontend_origin(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(
+        "FRONTEND_ORIGIN",
+        "https://bizsim-ai.vercel.app/, https://preview-bizsim-ai.vercel.app",
+    )
+
+    assert get_cors_origins() == [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "https://bizsim-ai.vercel.app",
+        "https://preview-bizsim-ai.vercel.app",
+    ]

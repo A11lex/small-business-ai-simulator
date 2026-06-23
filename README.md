@@ -4,6 +4,14 @@ BizSim AI is a bilingual full-stack business simulation dashboard for small busi
 
 The project is built as a professional junior Full Stack + AI portfolio project. The current MVP uses deterministic business logic and leaves a clean integration path for future Ollama/Qwen3 AI advisory features.
 
+## Live Demo
+
+Frontend:
+https://YOUR_VERCEL_URL
+
+Backend:
+https://small-business-ai-simulator.onrender.com
+
 ## Screenshots
 
 ### Dashboard
@@ -260,6 +268,42 @@ Backend production-style local start:
 ```powershell
 cd backend
 uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+## Deployment
+
+### Frontend (Vercel)
+
+Root Directory:
+
+```text
+frontend
+```
+
+Environment Variable:
+
+```env
+NEXT_PUBLIC_API_URL=https://small-business-ai-simulator.onrender.com
+```
+
+### Backend (Render)
+
+Root Directory:
+
+```text
+backend
+```
+
+Build Command:
+
+```text
+pip install -r requirements.txt
+```
+
+Start Command:
+
+```text
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
 ## Documentation
