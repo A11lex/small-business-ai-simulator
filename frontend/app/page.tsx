@@ -2,6 +2,7 @@
 
 import { Banknote, CalendarCheck, Landmark, TrendingUp, WalletCards } from "lucide-react";
 import { useState } from "react";
+import { AdvisorCard } from "@/components/advisor-card";
 import { AppShell } from "@/components/app-shell";
 import { BusinessForm } from "@/components/business-form";
 import { ForecastCharts } from "@/components/forecast-charts";
@@ -9,9 +10,9 @@ import { HealthScore } from "@/components/health-score";
 import { useLanguage } from "@/components/language-provider";
 import { MetricCard } from "@/components/metric-card";
 import { ScenarioPanel } from "@/components/scenario-panel";
-import { createSimulation } from "@/lib/api";
+import { createAdvisorReport, createSimulation } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
-import type { SimulationInput, SimulationResponse } from "@/lib/types";
+import type { AdvisorResponse, SimulationInput, SimulationResponse } from "@/lib/types";
 
 const defaultInput: SimulationInput = { businessName: "Northstar Studio", initialCapital: 100000, monthlyRevenue: 50000, monthlyFixedExpenses: 20000, monthlyVariableExpenses: 10000, monthlyGrowthRate: 5 };
 
@@ -19,12 +20,21 @@ export default function Home() {
   const { locale, messages } = useLanguage();
   const [inputs, setInputs] = useState(defaultInput);
   const [result, setResult] = useState<SimulationResponse | null>(null);
+  const [advisor, setAdvisor] = useState<AdvisorResponse | null>(null);
   const [loading, setLoading] = useState(false);
+  const [advisorLoading, setAdvisorLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function runSimulation() {
-    setLoading(true); setError(null);
-    try { setResult(await createSimulation(inputs)); }
+    setLoading(true); setAdvisorLoading(false); setError(null); setAdvisor(null);
+    try {
+      const simulation = await createSimulation(inputs);
+      setResult(simulation);
+      setAdvisorLoading(true);
+      try { setAdvisor(await createAdvisorReport(simulation)); }
+      catch { setAdvisor(null); }
+      finally { setAdvisorLoading(false); }
+    }
     catch { setError(messages.dashboard.unable); }
     finally { setLoading(false); }
   }
@@ -32,6 +42,7 @@ export default function Home() {
   function selectPreset(preset: SimulationInput) {
     setInputs(preset);
     setResult(null);
+    setAdvisor(null);
     setError(null);
   }
 
@@ -49,6 +60,7 @@ export default function Home() {
             <MetricCard label={messages.metrics.cashAfter} value={formatMoney(result.summary.cashBalanceAfter12Months, locale)} detail={result.summary.runwayMonths === null ? messages.metrics.positiveRunway : `${result.summary.runwayMonths} ${messages.metrics.monthsRunway}`} icon={Landmark}/>
             <MetricCard label={messages.metrics.breakEven} value={result.summary.breakEvenMonth ? `${messages.metrics.month} ${result.summary.breakEvenMonth}` : messages.metrics.notReached} detail={messages.metrics.cumulativeProfit} icon={CalendarCheck}/>
           </div>
+          <AdvisorCard advisor={advisor} loading={advisorLoading}/>
           <ForecastCharts months={result.months}/>
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)]"><ScenarioPanel scenarios={result.scenarios}/><HealthScore health={result.health}/></div>
         </div>}

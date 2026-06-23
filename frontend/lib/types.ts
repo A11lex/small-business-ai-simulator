@@ -54,3 +54,9 @@ export interface SimulationResponse {
   scenarios: ScenarioComparison[];
 }
 
+export interface AdvisorResponse {
+  executiveSummary: string;
+  keyRisks: string[];
+  growthOpportunities: string[];
+  recommendedActions: string[];
+}

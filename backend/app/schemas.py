@@ -72,6 +72,20 @@ class SimulationResponse(SimulationResult):
     scenarios: list[ScenarioComparison]
 
 
+class AdvisorRequest(ApiModel):
+    inputs: SimulationInput
+    months: list[MonthlyForecast]
+    summary: SimulationSummary
+    health: BusinessHealth
+
+
+class AdvisorResponse(ApiModel):
+    executive_summary: str
+    key_risks: list[str]
+    growth_opportunities: list[str]
+    recommended_actions: list[str]
+
+
 class Pagination(ApiModel):
     page: int
     page_size: int

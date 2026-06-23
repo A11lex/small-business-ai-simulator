@@ -110,7 +110,7 @@ Backend:
 
 ```env
 PYTHON_VERSION=3.11.11
-FRONTEND_ORIGIN=https://YOUR_VERCEL_URL
+FRONTEND_ORIGIN=https://small-business-ai-simulator-5t0na9tlo-allexs-projects-c73de59e.vercel.app
 DATABASE_URL=sqlite:///./bizsim.db
 ```
 
@@ -134,8 +134,10 @@ For production, set the deployed Vercel URL in the backend `FRONTEND_ORIGIN` env
 Render backend environment variable:
 
 ```env
-FRONTEND_ORIGIN=https://YOUR_VERCEL_URL
+FRONTEND_ORIGIN=https://small-business-ai-simulator-5t0na9tlo-allexs-projects-c73de59e.vercel.app
 ```
+
+If Vercel generates a new preview deployment URL, add that exact URL to `FRONTEND_ORIGIN` or use a stable production/custom domain.
 
 ## Production API URL Configuration
 
@@ -160,6 +162,16 @@ NEXT_PUBLIC_API_URL=https://small-business-ai-simulator.onrender.com
 ```
 
 After changing this value in Vercel, redeploy the frontend so the public environment variable is baked into the production build.
+
+## Advisor Endpoint
+
+The AI Business Advisor is exposed by the backend and uses the same production API URL:
+
+```text
+POST https://small-business-ai-simulator.onrender.com/advisor
+```
+
+The frontend calls this endpoint after a successful simulation and displays the returned executive summary, risks, opportunities, and recommended actions.
 
 ## Production Readiness Checklist
 

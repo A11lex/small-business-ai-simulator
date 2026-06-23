@@ -13,7 +13,8 @@ from sqlalchemy.orm import Session
 
 from .database import Base, SessionLocal, engine
 from .models import SimulationRecord
-from .schemas import Pagination, SimulationInput, SimulationListResponse, SimulationResponse
+from .schemas import AdvisorRequest, AdvisorResponse, Pagination, SimulationInput, SimulationListResponse, SimulationResponse
+from .services.business_advisor import generate_business_advice
 from .simulation import calculate_simulation, compare_all_scenarios
 
 DEFAULT_CORS_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
@@ -87,6 +88,11 @@ def to_response(record: SimulationRecord) -> SimulationResponse:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/advisor", response_model=AdvisorResponse)
+def create_advisor_response(request: AdvisorRequest) -> AdvisorResponse:
+    return generate_business_advice(request)
 
 
 @app.post("/api/v1/simulations", response_model=SimulationResponse, status_code=201)

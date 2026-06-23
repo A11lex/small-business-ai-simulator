@@ -1,18 +1,20 @@
 # BizSim AI
 
-BizSim AI is a bilingual full-stack business simulation dashboard for small business owners. It helps users model 12-month revenue growth, expenses, profitability, cash balance, runway, break-even timing, and common what-if scenarios from a simple set of business assumptions.
+BizSim AI is a bilingual full-stack business analytics platform that helps small business owners simulate 12-month revenue growth, profitability, cash flow, runway, business risk, and rule-based AI business recommendations.
 
-The project is built as a professional junior Full Stack + AI portfolio project. The current MVP uses deterministic business logic and leaves a clean integration path for future Ollama/Qwen3 AI advisory features.
+It is designed as a portfolio-quality Junior Full Stack Developer / AI Engineer project using a production-style frontend, backend API, financial simulation engine, deployment workflow, and clear technical documentation.
 
 ## Live Demo
 
-Frontend:
-https://YOUR_VERCEL_URL
+Frontend: [https://small-business-ai-simulator-5t0na9tlo-allexs-projects-c73de59e.vercel.app](https://small-business-ai-simulator-5t0na9tlo-allexs-projects-c73de59e.vercel.app)
 
-Backend:
-https://small-business-ai-simulator.onrender.com
+Backend: [https://small-business-ai-simulator.onrender.com](https://small-business-ai-simulator.onrender.com)
+
+Health Check: [https://small-business-ai-simulator.onrender.com/health](https://small-business-ai-simulator.onrender.com/health)
 
 ## Screenshots
+
+Screenshots are stored in `docs/screenshots/`.
 
 ### Dashboard
 
@@ -34,62 +36,60 @@ https://small-business-ai-simulator.onrender.com
 
 ![Dark Mode](docs/screenshots/dark-mode.png)
 
+Additional portfolio screenshots to capture:
+
+- Simulation Results
+- Business Health Score
+- AI Business Advisor
+
+See [Screenshot Guide](docs/screenshots/README.md).
+
 ## Project Overview
 
-Small business owners often make operating decisions with spreadsheets, rough estimates, or incomplete financial visibility. BizSim AI turns core monthly assumptions into a visual operating forecast so owners can quickly compare outcomes before making decisions such as increasing prices, spending more, or hiring.
+Small business owners often need quick answers to financial planning questions:
 
-## Problem Statement
+- Will the business remain cash positive?
+- When will the business break even?
+- How much runway does the business have?
+- What happens if revenue grows or expenses increase?
+- Which risks should the owner address first?
 
-Many small businesses need to answer practical questions:
+BizSim AI converts simple business assumptions into a visual operating forecast, scenario comparison dashboard, health score, and advisor recommendations.
 
-- Will the business still have enough cash after 12 months?
-- When does the business break even?
-- How much does growth affect profit and runway?
-- What happens if expenses increase or the owner hires one employee?
-- Is the business financially healthy or exposed to risk?
+## Features
 
-These questions are important, but traditional financial models can be intimidating for non-finance users.
-
-## Solution
-
-BizSim AI provides a simple SaaS-style dashboard where users enter business assumptions once and receive:
-
-- A 12-month financial simulation
-- Dashboard KPIs
-- Cash flow and profit charts
-- Scenario comparisons
-- A transparent business health score
-- English and Thai UI support
-
-The app focuses on clarity, speed, and explainable calculations rather than black-box financial advice.
-
-## Key Features
-
-- Business setup form for capital, revenue, expenses, and growth rate
-- Realistic demo business presets:
-  - Tattoo Shop
-  - Nail Salon
-  - Coffee Shop
-  - Online Store
+- Business setup form for capital, revenue, expenses, and monthly growth
+- Demo presets for Tattoo Shop, Nail Salon, Coffee Shop, and Online Store
 - 12-month simulation engine
-- Monthly profit and annual profit calculation
-- Break-even month calculation
-- Cash balance after 12 months
-- Runway estimate
-- Cash flow chart
-- Revenue vs expense chart
-- Profit growth chart
-- What-if scenario simulator:
-  - Increase customers by 20%
-  - Increase prices by 10%
-  - Increase expenses by 5,000
-  - Hire one employee
-- Business health score from 0 to 100
-- Risk level: Low, Medium, or High
+- Monthly profit, annual profit, cash balance, runway, and break-even calculations
+- Dashboard summary cards
+- Cash flow, revenue vs expense, and profit growth charts
+- What-if scenario simulator
+- Business Health Score from 0-100
+- Risk level classification: Low, Medium, High
+- Rule-based AI Business Advisor
 - SQLite persistence for saved simulations
-- Responsive dashboard layout
-- Dark mode support
-- Bilingual-friendly English/Thai interface
+- Responsive SaaS dashboard UI
+- Dark mode
+- English and Thai interface support
+
+## AI Business Advisor
+
+The first advisor version is rule-based and does not require an external AI API. It analyzes simulation results and returns:
+
+- Executive Summary
+- Key Risks
+- Growth Opportunities
+- Recommended Actions
+
+This keeps the MVP reliable and explainable while leaving a clean path for future Ollama/Qwen3 integration.
+
+Example rule:
+
+```text
+Risk: Runway is below 6 months.
+Recommendation: Delay hiring and increase cash reserves until runway is above 6 months.
+```
 
 ## Tech Stack
 
@@ -98,53 +98,39 @@ The app focuses on clarity, speed, and explainable calculations rather than blac
 | Frontend | Next.js 15, React 19, TypeScript |
 | Styling | Tailwind CSS |
 | Charts | Recharts |
-| Backend | FastAPI, Python |
+| Backend | FastAPI, Python 3.11 |
 | Database | SQLite, SQLAlchemy |
 | Data Analysis | Pandas, NumPy |
 | Validation | Pydantic |
-| Testing | Pytest, Node test runner |
+| Testing | Pytest, Node test runner, ESLint |
+| Deployment | Vercel, Render |
 | Future AI | Ollama with Qwen3 |
 
-## Architecture Overview
+## Architecture Diagram
 
 ```mermaid
 flowchart LR
-  User["Small business owner"] --> Frontend["Next.js dashboard"]
-  Frontend --> API["FastAPI REST API"]
-  API --> Engine["Simulation engine<br/>Pandas + NumPy"]
-  API --> DB["SQLite database"]
+  User["Small Business Owner"] --> UI["Next.js Dashboard"]
+  UI --> API["FastAPI API"]
+  API --> Engine["Simulation Engine<br/>Pandas + NumPy"]
+  API --> Advisor["Rule-based AI Business Advisor"]
+  API --> DB["SQLite Database"]
   Engine --> API
-  API --> Frontend
+  Advisor --> API
+  API --> UI
 ```
 
-Project folders:
+Detailed architecture: [docs/architecture.md](docs/architecture.md)
 
-```text
-BizSim AI/
-├── backend/
-│   ├── app/
-│   │   ├── main.py          # FastAPI routes and CORS
-│   │   ├── simulation.py    # Forecast, scenarios, health score
-│   │   ├── schemas.py       # Pydantic request/response models
-│   │   ├── models.py        # SQLAlchemy model
-│   │   └── database.py      # SQLite session setup
-│   └── tests/
-├── frontend/
-│   ├── app/
-│   ├── components/
-│   └── lib/
-│       ├── api.ts           # API integration layer
-│       ├── demo-presets.ts  # Portfolio demo business data
-│       ├── i18n.ts          # English/Thai messages
-│       └── types.ts         # Shared frontend types
-└── docs/
-    ├── case-study.md
-    ├── deployment.md
-    ├── screenshots/
-    └── spec.md
-```
+## Business Use Cases
 
-## Local Setup Instructions
+- A coffee shop owner evaluates whether hiring is safe next quarter.
+- A nail salon compares the impact of price increases against customer growth.
+- A tattoo studio estimates runway before buying new equipment.
+- An online store tests whether higher ad spend creates enough profit upside.
+- A founder creates portfolio-ready financial planning demos for small business clients.
+
+## Local Development Setup
 
 Prerequisites:
 
@@ -153,18 +139,14 @@ Prerequisites:
 - Python 3.11+
 - PowerShell, Terminal, or another shell
 
-Clone the project and install each app separately:
+Clone and enter the project:
 
 ```powershell
 git clone <your-repository-url>
 cd "BizSim AI"
 ```
 
-Run the backend on port `8000` and the frontend on port `3000`.
-
-## Backend Setup Instructions
-
-From the project root:
+### Backend
 
 ```powershell
 cd backend
@@ -176,12 +158,10 @@ uvicorn app.main:app --reload --port 8000
 
 Backend URLs:
 
-- Health check: [http://localhost:8000/health](http://localhost:8000/health)
-- Interactive API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+- [http://localhost:8000/health](http://localhost:8000/health)
+- [http://localhost:8000/docs](http://localhost:8000/docs)
 
-SQLite database files are created locally and ignored by Git.
-
-## Frontend Setup Instructions
+### Frontend
 
 Open a second terminal:
 
@@ -192,11 +172,9 @@ npm install
 npm run dev
 ```
 
-Open:
+Open [http://localhost:3000](http://localhost:3000).
 
-[http://localhost:3000](http://localhost:3000)
-
-Default local environment:
+Local environment:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000
@@ -204,18 +182,13 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 
 ## API Endpoints
 
-Base URL for local development:
-
-```text
-http://localhost:8000
-```
-
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/health` | Checks whether the FastAPI service is running |
 | POST | `/api/v1/simulations` | Creates a simulation and returns forecast, scenarios, and health score |
 | GET | `/api/v1/simulations` | Lists saved simulations with pagination |
 | GET | `/api/v1/simulations/{simulation_id}` | Returns one saved simulation |
+| POST | `/advisor` | Returns rule-based business advisor recommendations |
 
 Example simulation request:
 
@@ -230,7 +203,7 @@ Example simulation request:
 }
 ```
 
-## Testing Commands
+## Testing
 
 Backend:
 
@@ -248,31 +221,23 @@ npm run lint
 npm run typecheck
 ```
 
-## Build Commands
-
-Frontend production build:
+## Build
 
 ```powershell
 cd frontend
 npm run build
 ```
 
-Frontend production start:
-
-```powershell
-npm run start
-```
-
-Backend production-style local start:
+Production-style backend:
 
 ```powershell
 cd backend
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-## Deployment
+## Deployment Guide
 
-### Frontend (Vercel)
+### Frontend: Vercel
 
 Root Directory:
 
@@ -286,7 +251,7 @@ Environment Variable:
 NEXT_PUBLIC_API_URL=https://small-business-ai-simulator.onrender.com
 ```
 
-### Backend (Render)
+### Backend: Render
 
 Root Directory:
 
@@ -306,23 +271,34 @@ Start Command:
 uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
+Environment Variables:
+
+```env
+PYTHON_VERSION=3.11.11
+FRONTEND_ORIGIN=https://small-business-ai-simulator-5t0na9tlo-allexs-projects-c73de59e.vercel.app
+```
+
+More details: [docs/deployment.md](docs/deployment.md)
+
 ## Documentation
 
+- [Architecture](docs/architecture.md)
 - [Case Study](docs/case-study.md)
 - [Deployment Notes](docs/deployment.md)
+- [Resume Bullets](docs/resume-bullets.md)
 - [Technical Spec](docs/spec.md)
 
-## Roadmap
+## Future Roadmap
 
-- Add authentication and user-owned simulation history
-- Add editable scenario builder
-- Add export to PDF or CSV
+- Add persistent user accounts and private simulation history
+- Add editable custom what-if scenarios
+- Add PDF/CSV export for business reports
 - Add currency and locale configuration
-- Add charts for cumulative profit and runway
-- Add PostgreSQL support for production deployment
-- Add Ollama/Qwen3 AI-generated business recommendations
-- Add AI explanation mode with clear disclaimers
-- Add richer Thai translations and localized business examples
+- Add PostgreSQL support for production persistence
+- Add historical trend comparison between saved simulations
+- Add Ollama/Qwen3 advisor generation using the existing advisor API contract
+- Add stronger Thai localization for advisor output
+- Add Playwright end-to-end tests for the deployed user flow
 
 ## License
 

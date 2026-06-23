@@ -14,6 +14,7 @@ const en = {
   charts: { cashFlow: "Cash flow", cashFlowNote: "Projected closing cash balance", revenueExpenses: "Revenue vs expenses", revenueExpensesNote: "Monthly operating profile", profitGrowth: "Profit growth", profitGrowthNote: "Monthly net operating profit", cash: "Cash", revenue: "Revenue", expenses: "Expenses", profit: "Profit", monthPrefix: "M" },
   scenarios: { title: "What-if scenarios", subtitle: "Compare annual profit against your baseline.", original: "Original", updated: "New", cashAfter: "Cash after 12 months", increaseCustomers: "Increase customers by 20%", increasePrices: "Increase prices by 10%", increaseExpenses: "Increase expenses by 5,000", hireEmployee: "Hire one employee (+25,000/month)" },
   health: { title: "Business health", subtitle: "Weighted operating strength", of: "of", risk: "RISK", description: "Score combines profitability, cash position, growth, and runway.", profitability: "Profitability", cashFlow: "Cash flow", growth: "Growth", resilience: "Resilience", basedOn: "Based on this 12-month forecast", low: "LOW", medium: "MEDIUM", high: "HIGH" },
+  advisor: { eyebrow: "AI BUSINESS ADVISOR", title: "Advisor recommendations", loading: "Generating rule-based business guidance...", risks: "Key risks", opportunities: "Growth opportunities", actions: "Recommended actions" },
 } as const;
 
 type TranslationShape = { [Section in keyof typeof en]: { [Key in keyof (typeof en)[Section]]: string } };
@@ -29,6 +30,7 @@ const th = {
   charts: { cashFlow: "กระแสเงินสด", cashFlowNote: "ยอดเงินสดคงเหลือปลายเดือน", revenueExpenses: "รายได้เทียบค่าใช้จ่าย", revenueExpensesNote: "ภาพรวมการดำเนินงานรายเดือน", profitGrowth: "การเติบโตของกำไร", profitGrowthNote: "กำไรสุทธิจากการดำเนินงานรายเดือน", cash: "เงินสด", revenue: "รายได้", expenses: "ค่าใช้จ่าย", profit: "กำไร", monthPrefix: "ด." },
   scenarios: { title: "สถานการณ์ What-if", subtitle: "เปรียบเทียบกำไรต่อปีกับข้อมูลพื้นฐาน", original: "เดิม", updated: "ใหม่", cashAfter: "เงินสดหลัง 12 เดือน", increaseCustomers: "เพิ่มลูกค้า 20%", increasePrices: "เพิ่มราคา 10%", increaseExpenses: "เพิ่มค่าใช้จ่าย 5,000", hireEmployee: "จ้างพนักงานหนึ่งคน (+25,000/เดือน)" },
   health: { title: "สุขภาพธุรกิจ", subtitle: "ความแข็งแรงของการดำเนินงาน", of: "จาก", risk: "ความเสี่ยง", description: "คะแนนรวมความสามารถทำกำไร สถานะเงินสด การเติบโต และระยะเวลาที่ธุรกิจอยู่รอดได้", profitability: "ความสามารถทำกำไร", cashFlow: "กระแสเงินสด", growth: "การเติบโต", resilience: "ความยืดหยุ่น", basedOn: "อ้างอิงจากประมาณการ 12 เดือน", low: "ต่ำ", medium: "ปานกลาง", high: "สูง" },
+  advisor: { eyebrow: "ที่ปรึกษาธุรกิจ AI", title: "คำแนะนำทางธุรกิจ", loading: "กำลังสร้างคำแนะนำจากกฎธุรกิจ...", risks: "ความเสี่ยงหลัก", opportunities: "โอกาสเติบโต", actions: "คำแนะนำที่ควรทำ" },
 } satisfies TranslationShape;
 
 export const messages = { en, th };

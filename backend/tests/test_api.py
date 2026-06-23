@@ -68,6 +68,27 @@ def test_missing_simulation_uses_the_standard_error_shape(client: TestClient) ->
     }
 
 
+def test_advisor_returns_rule_based_business_guidance(client: TestClient) -> None:
+    simulation = client.post(
+        "/api/v1/simulations",
+        json=payload()
+        | {
+            "monthlyRevenue": 20_000,
+            "monthlyFixedExpenses": 30_000,
+            "monthlyVariableExpenses": 10_000,
+            "monthlyGrowthRate": 0,
+        },
+    ).json()
+
+    response = client.post("/advisor", json=simulation)
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["executiveSummary"]
+    assert any("Runway is below 6 months" in risk for risk in body["keyRisks"])
+    assert any("Delay hiring" in action for action in body["recommendedActions"])
+
+
 def test_cors_origins_include_configured_frontend_origin(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(
         "FRONTEND_ORIGIN",
