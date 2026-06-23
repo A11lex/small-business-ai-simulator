@@ -4,6 +4,28 @@ BizSim AI is a bilingual full-stack business simulation dashboard for small busi
 
 The project is built as a professional junior Full Stack + AI portfolio project. The current MVP uses deterministic business logic and leaves a clean integration path for future Ollama/Qwen3 AI advisory features.
 
+## Screenshots
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Business Setup Form
+
+![Business Setup Form](docs/screenshots/business-form.png)
+
+### What-if Scenarios
+
+![What-if Scenarios](docs/screenshots/what-if-scenarios.png)
+
+### Charts
+
+![Charts](docs/screenshots/charts.png)
+
+### Dark Mode
+
+![Dark Mode](docs/screenshots/dark-mode.png)
+
 ## Project Overview
 
 Small business owners often make operating decisions with spreadsheets, rough estimates, or incomplete financial visibility. BizSim AI turns core monthly assumptions into a visual operating forecast so owners can quickly compare outcomes before making decisions such as increasing prices, spending more, or hiring.
@@ -112,24 +134,6 @@ BizSim AI/
     ├── deployment.md
     ├── screenshots/
     └── spec.md
-```
-
-## Screenshots
-
-Screenshots can be added later under `docs/screenshots/`.
-
-Recommended screenshots for the GitHub README:
-
-- `docs/screenshots/dashboard-light.png`
-- `docs/screenshots/dashboard-dark.png`
-- `docs/screenshots/thai-interface.png`
-- `docs/screenshots/scenario-comparison.png`
-
-Example Markdown:
-
-```md
-![Dashboard light mode](docs/screenshots/dashboard-light.png)
-![Thai interface](docs/screenshots/thai-interface.png)
 ```
 
 ## Local Setup Instructions
